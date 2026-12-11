@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "DLab VS Code Companion",
+  "version": "1.0.0",
+  "description": "Crawl DLab (code.ptit.edu.vn) problem statements and test cases to VS Code + CPH, and quick-submit directly from your local workspace.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://code.ptit.edu.vn/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DLab VS Code Companion",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://code.ptit.edu.vn/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "config/defaults.js",
+        "services/storage.js",
+        "crawler/dlabCrawler.js",
+        "ui/submitActions.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

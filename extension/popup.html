@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DLab VS Code Companion — Cài đặt</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="popup-title-row">
+        <h1>DLab VS Code Companion</h1>
+        <span class="version-pill">MV3</span>
+      </div>
+      <div class="bridge-status" id="bridge-status" role="status" aria-live="polite">
+        <span class="bridge-status-text" id="bridge-status-text">Đang kiểm tra Local Bridge...</span>
+        <button type="button" class="btn-link" id="check-bridge-btn">Kiểm tra</button>
+      </div>
+    </header>
+
+    <form id="settings-form" novalidate aria-labelledby="form-heading">
+      <h2 id="form-heading" class="visually-hidden">Cấu hình đồng bộ DLab và VS Code</h2>
+
+      <fieldset class="setting-group">
+        <legend>Thư mục &amp; Cổng kết nối</legend>
+
+        <div class="field">
+          <label for="workspaceDir">Thư mục lưu file bài làm</label>
+          <span id="workspaceDir-hint" class="hint">
+            Để trống nếu muốn dùng thư mục mặc định của server (VD: C:\Users\...\DLabWorkspace).
+          </span>
+          <input
+            type="text"
+            id="workspaceDir"
+            name="workspaceDir"
+            placeholder="VD: D:\CodePTIT\DLab"
+            aria-describedby="workspaceDir-hint workspaceDir-error"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+          >
+          <span id="workspaceDir-error" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="bridgePort">Cổng Bridge Server <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="bridgePort"
+              name="bridgePort"
+              inputmode="numeric"
+              min="1024"
+              max="65535"
+              step="1"
+              required
+              aria-describedby="bridgePort-hint bridgePort-error"
+            >
+            <span id="bridgePort-hint" class="hint">Mặc định: 8989</span>
+            <span id="bridgePort-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="cphPort">Cổng CPH (VS Code) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="cphPort"
+              name="cphPort"
+              inputmode="numeric"
+              min="1024"
+              max="65535"
+              step="1"
+              required
+              aria-describedby="cphPort-hint cphPort-error"
+            >
+            <span id="cphPort-hint" class="hint">Mặc định: 27121</span>
+            <span id="cphPort-error" class="field-error" role="alert"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="setting-group">
+        <legend>Mapping Ngôn ngữ → Đuôi file</legend>
+        <p id="extensionMap-hint" class="hint hint--block">
+          Khớp theo tên ngôn ngữ hiển thị trên DLab (ưu tiên khớp dài nhất, VD: C++ trước C).
+        </p>
+
+        <div id="extension-map-rows" class="mapping-list" aria-describedby="extensionMap-hint extensionMap-error"></div>
+        <span id="extensionMap-error" class="field-error" role="alert"></span>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="add-mapping-btn">
+          + Thêm ngôn ngữ
+        </button>
+      </fieldset>
+
+      <fieldset class="setting-group">
+        <legend>Tùy chọn hành vi</legend>
+
+        <div class="checkbox-field">
+          <input type="checkbox" id="autoInsertComment" name="autoInsertComment">
+          <label for="autoInsertComment">Tự động chèn comment đề bài khi tạo file mới</label>
+        </div>
+
+        <div class="checkbox-field">
+          <input type="checkbox" id="autoSendToCph" name="autoSendToCph">
+          <label for="autoSendToCph">Tự động gửi toàn bộ test case sang CPH</label>
+        </div>
+
+        <div class="field field--compact">
+          <label for="submitDelayMs">Độ trễ trước khi click Nộp bài (ms) <span aria-hidden="true">*</span></label>
+          <input
+            type="number"
+            id="submitDelayMs"
+            name="submitDelayMs"
+            inputmode="numeric"
+            min="0"
+            max="10000"
+            step="50"
+            required
+            aria-describedby="submitDelayMs-hint submitDelayMs-error"
+          >
+          <span id="submitDelayMs-hint" class="hint">Khoảng 0 – 10000 ms (mặc định 250 ms) để trang xử lý file trước khi nộp.</span>
+          <span id="submitDelayMs-error" class="field-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+      <footer class="form-actions">
+        <button type="button" class="btn btn-secondary" id="reset-btn">
+          Khôi phục mặc định
+        </button>
+        <button type="submit" class="btn btn-primary" id="save-btn">
+          Lưu cài đặt
+        </button>
+      </footer>
+    </form>
+  </main>
+
+  <script src="config/defaults.js"></script>
+  <script src="services/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "dlab-bridge-server",
+  "version": "1.0.0",
+  "description": "Local companion bridge server for the DLab PTIT Chrome Extension (file creation, header comments, CPH integration, and Quick Submit file reads).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

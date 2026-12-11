@@ -1,0 +1,284 @@
+/* DLab VS Code Companion — Content Script Styles (namespaced `.dlab-ext-*`) */
+
+.dlab-ext-sr-only {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.dlab-ext-toolbar {
+  container: dlab-toolbar / inline-size;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 12px 0 16px;
+  padding: 10px 14px;
+  border: 1px solid #d9dce3;
+  border-left: 4px solid #c8102e;
+  border-radius: 8px;
+  background-color: #f8f9fb;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.dlab-ext-info {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dlab-ext-brand {
+  font-weight: 700;
+  color: #9e0c24;
+  letter-spacing: 0.01em;
+}
+
+.dlab-ext-badge {
+  box-sizing: border-box;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid #cbd2df;
+  color: #1f2937;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dlab-ext-badge--muted {
+  background-color: #eef1f6;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.dlab-ext-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dlab-ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+@container dlab-toolbar (max-width: 38rem) {
+  .dlab-ext-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dlab-toolbar (max-width: 21rem) {
+  .dlab-ext-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dlab-ext-btn:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.dlab-ext-btn--secondary {
+  background-color: #ffffff;
+  border-color: #8c96a8;
+  color: #111827;
+}
+
+.dlab-ext-btn--secondary:hover {
+  background-color: #f1f4f9;
+  border-color: #5b6578;
+}
+
+.dlab-ext-btn--primary {
+  background-color: #c8102e;
+  border-color: #c8102e;
+  color: #ffffff;
+}
+
+.dlab-ext-btn--primary:hover {
+  background-color: #a80d26;
+  border-color: #a80d26;
+}
+
+.dlab-ext-btn.is-busy {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+/* Toast Notification Stack */
+.dlab-ext-toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(400px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.dlab-ext-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 260px;
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd2df;
+  border-left-width: 4px;
+  background-color: #ffffff;
+  color: #111827;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.dlab-ext-toast[popover] {
+  position: fixed;
+  inset: auto 20px var(--dlab-toast-bottom, 20px) auto;
+  margin: 0;
+}
+
+.dlab-ext-toast--success {
+  border-left-color: #15803d;
+}
+
+.dlab-ext-toast--warning {
+  border-left-color: #b45309;
+}
+
+.dlab-ext-toast--error {
+  border-left-color: #b91c1c;
+}
+
+.dlab-ext-toast--info {
+  border-left-color: #1d4ed8;
+}
+
+.dlab-ext-toast-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #1d4ed8;
+}
+
+.dlab-ext-toast--success .dlab-ext-toast-icon {
+  background-color: #15803d;
+}
+
+.dlab-ext-toast--warning .dlab-ext-toast-icon {
+  background-color: #b45309;
+}
+
+.dlab-ext-toast--error .dlab-ext-toast-icon {
+  background-color: #b91c1c;
+}
+
+.dlab-ext-toast-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dlab-ext-toast-title {
+  font-weight: 700;
+  color: #111827;
+  word-break: break-word;
+}
+
+.dlab-ext-toast-message {
+  margin-top: 2px;
+  color: #374151;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.dlab-ext-toast-close {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4b5563;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dlab-ext-toast-close:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.dlab-ext-toast-close:focus-visible {
+  outline: 2px solid #0b57d0;
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlab-ext-btn {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dlab-ext-toolbar,
+  .dlab-ext-toast {
+    border: 2px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .dlab-ext-btn {
+    border: 2px solid ButtonText;
+    background-color: ButtonFace;
+    color: ButtonText;
+  }
+}
